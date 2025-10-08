@@ -1,0 +1,22 @@
+#!/bin/bash
+# Update system
+dnf update -y
+
+# Install Apache HTTP server
+dnf install -y httpd
+
+# Create main index.html
+echo "REQUEST SERVED FROM INSTANCE1" > /var/www/html/index.html
+chmod 777 /var/www/html/index.html
+
+# Create work directory and file
+mkdir -p /var/www/html/work
+echo "REQUEST SERVED FROM WORK PATH OF INSTANCE1" > /var/www/html/work/test.html
+
+# Create images directory and file
+mkdir -p /var/www/html/images
+echo "REQUEST SERVED FROM IMAGES PATH OF INSTANCE1" > /var/www/html/images/test.html
+
+# Start and enable Apache
+systemctl start httpd
+systemctl enable httpd
